@@ -1,0 +1,3 @@
+// Copy this file to Config/Local.xcconfig (git-ignored) and set your Apple Developer Team ID.
+// A stable signing identity keeps macOS mic / system-audio permissions across rebuilds.
+DEVELOPMENT_TEAM = YOUR_TEAM_ID

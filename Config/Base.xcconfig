@@ -1,0 +1,4 @@
+// Shared build settings for all configurations.
+// Machine-specific values (DEVELOPMENT_TEAM) live in Local.xcconfig, which is git-ignored.
+// The "?" makes the include optional, so a missing Local.xcconfig does not break the build.
+#include? "Local.xcconfig"

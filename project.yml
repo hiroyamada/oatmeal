@@ -1,0 +1,73 @@
+name: Oatmeal
+options:
+  bundleIdPrefix: dev.oatmeal
+  deploymentTarget:
+    macOS: "26.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+configFiles:
+  Debug: Config/Base.xcconfig
+  Release: Config/Base.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    MACOSX_DEPLOYMENT_TARGET: "26.0"
+    ARCHS: arm64
+    CODE_SIGN_STYLE: Automatic
+    CODE_SIGN_IDENTITY: "Apple Development"
+    ENABLE_HARDENED_RUNTIME: YES
+    ENABLE_APP_SANDBOX: NO
+targets:
+  Oatmeal:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources/Oatmeal
+        excludes:
+          - Info.plist
+          - Oatmeal.entitlements
+    info:
+      path: Sources/Oatmeal/Info.plist
+      properties:
+        CFBundleDisplayName: "$(PRODUCT_NAME)"
+        LSUIElement: true
+        LSMinimumSystemVersion: "$(MACOSX_DEPLOYMENT_TARGET)"
+        NSMicrophoneUsageDescription: "This app records your microphone so your side of the meeting can be transcribed on this Mac."
+        NSAudioCaptureUsageDescription: "This app captures system audio so the other participants in your meeting can be transcribed on this Mac."
+        NSCalendarsFullAccessUsageDescription: "This app reads your calendar to name meetings after the event happening now and to offer to start notes when a call is about to begin."
+    entitlements:
+      path: Sources/Oatmeal/Oatmeal.entitlements
+      properties:
+        com.apple.security.device.audio-input: true
+        com.apple.security.personal-information.calendars: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.oatmeal.Oatmeal
+        GENERATE_INFOPLIST_FILE: NO
+  OatmealTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests/OatmealTests
+    dependencies:
+      - target: Oatmeal
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.oatmeal.OatmealTests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Oatmeal:
+    build:
+      targets:
+        Oatmeal: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - OatmealTests
+    profile:
+      config: Release
+    archive:
+      config: Release
